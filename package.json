@@ -1,0 +1,9 @@
+{
+ "name": "harbor-equity-momentum",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "bot": "node node/bot.mjs",
+  "bind": "node node/bind.mjs"
+ }
+}
