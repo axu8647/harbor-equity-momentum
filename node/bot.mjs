@@ -122,6 +122,13 @@ async function tick() {
   const msLeft = Number.isFinite(RACE_END) ? RACE_END - now : Infinity;
   if (msLeft <= 0) { log('race window over; exiting'); process.exit(0); }
   const flatten = msLeft < 20 * 60_000;
+  // US equities: only trade inside regular NYSE hours (14:30-21:00 UTC).
+  if (ASSET === 'stock' && !flatten) {
+    const d = new Date(now), mins = d.getUTCHours() * 60 + d.getUTCMinutes();
+    if (d.getUTCDay() === 0 || d.getUTCDay() === 6 || mins < 14 * 60 + 30 || mins >= 21 * 60) {
+      log('outside NYSE regular hours; waiting'); return;
+    }
+  }
   const noNew = msLeft < 2 * 3600_000;
 
   const [account, posList] = DRY
